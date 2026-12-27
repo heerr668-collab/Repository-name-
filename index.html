@@ -1,121 +1,24 @@
 
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kids Poem App</title>
-
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #fff0f5;
-  text-align: center;
-  margin: 0;
-  padding: 20px;
-}
-h1 { color: #ff4081; }
-h2 { color: #8e44ad; }
-.poem {
-  background: white;
-  padding: 20px;
-  margin: 20px auto;
-  max-width: 400px;
-  border-radius: 20px;
-  box-shadow: 0 3px 10px #ddd;
-  line-height: 1.8;
-}
-button {
-  background: #ff4081;
-  color: white;
-  border: none;
-  padding: 13px 25px;
-  border-radius: 25px;
-  font-size: 16px;
-  margin: 5px;
-}
-.stop { background: #555; }
-</style>
-</head>
-
-<body>
-
-<h1>🌈 Kids Poem App 🌈</h1>
-<h2>Welcome Little Stars! ⭐</h2>
-<p>Read, Learn and Listen to Poems 🎵</p>
-
-<h2>📚 English Poems</h2>
-
-<div class="poem">
-<h2>⭐ Twinkle Star</h2>
-<p>
-Twinkle, twinkle little star,<br>
-How I wonder what you are!
-</p>
-<button onclick="speak('Twinkle twinkle little star. How I wonder what you are!','en-US')">▶ Play Poem</button>
-</div>
-
-<div class="poem">
-<h2>🐰 Little Bunny</h2>
-<p>
-Little bunny hops around,<br>
-Jumping softly on the ground.
-</p>
-<button onclick="speak('Little bunny hops around, jumping softly on the ground.','en-US')">▶ Play Poem</button>
-</div>
-
-<div class="poem">
-<h2>🐦 Little Bird</h2>
-<p>
-Little bird flies in the sky,<br>
-Singing songs as clouds go by.
-</p>
-<button onclick="speak('Little bird flies in the sky. Singing songs as clouds go by.','en-US')">▶ Play Poem</button>
-</div>
-
-<h2>🌸 हिंदी कविताएँ</h2>
-
-<div class="poem">
-<h2>🐟 मछली जल की रानी है</h2>
-<p>
-मछली जल की रानी है,<br>
-जीवन उसका पानी है।<br>
-हाथ लगाओ डर जाएगी,<br>
-बाहर निकालो मर जाएगी।
-</p>
-<button onclick="speak('मछली जल की रानी है, जीवन उसका पानी है। हाथ लगाओ डर जाएगी, बाहर निकालो मर जाएगी।','hi-IN')">▶ कविता सुनें</button>
-</div>
-
-<div class="poem">
-<h2>🌞 सूरज निकला</h2>
-<p>
-सूरज निकला चमक रहा है,<br>
-सारा जग अब जग रहा है।<br>
-चिड़िया गाती मीठे गान,<br>
-खुशियों से भर गया जहान।
-</p>
-<button onclick="speak('सूरज निकला चमक रहा है। सारा जग अब जग रहा है। चिड़िया गाती मीठे गान। खुशियों से भर गया जहान।','hi-IN')">▶ कविता सुनें</button>
-</div>
-
-<button class="stop" onclick="speechSynthesis.cancel()">⏹ Stop Audio</button>
-
 <script>
 function speak(text, language) {
   if (!('speechSynthesis' in window)) {
-    alert('Audio is not supported in this browser.');
+    alert('Audio supported nahi hai');
     return;
   }
+
   speechSynthesis.cancel();
+
   let poem = new SpeechSynthesisUtterance(text);
   poem.lang = language;
-  poem.rate = 0.8;
+  poem.rate = 0.75;
+
+  let voices = speechSynthesis.getVoices();
+  let hindiVoice = voices.find(v => v.lang.toLowerCase().startsWith('hi'));
+
+  if (language === 'hi-IN' && hindiVoice) {
+    poem.voice = hindiVoice;
+  }
+
   speechSynthesis.speak(poem);
 }
 </script>
-
-<footer>
-<p>❤️ Made for Kids ❤️</p>
-</footer>
-
-</body>
-</html>
