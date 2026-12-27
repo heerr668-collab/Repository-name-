@@ -1,51 +1,51 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kids Poem App</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
-  text-align: center;
   background: #fff0f5;
+  text-align: center;
   margin: 0;
   padding: 20px;
 }
-h1 { color: #ff4081; }
+h1 {
+  color: #ff4081;
+  font-size: 30px;
+}
 .poem {
   background: white;
-  padding: 18px;
-  margin: 15px auto;
+  padding: 20px;
+  margin: 20px auto;
   max-width: 400px;
-  border-radius: 15px;
-  box-shadow: 0 3px 8px #ddd;
+  border-radius: 20px;
+  box-shadow: 0 3px 10px #ddd;
 }
 button {
   background: #ff4081;
   color: white;
   border: none;
-  padding: 12px 20px;
-  border-radius: 20px;
-  font-size: 16px;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 17px;
+  margin: 5px;
+}
+.stop {
+  background: #555;
 }
 </style>
 </head>
+
 <body>
 
 <h1>🌈 Kids Poem App 🌈</h1>
-<p>Welcome to our Fun Poems World!</p>
-
-<div class="poem">
-<h2>🐱 Johny Johny</h2>
-<p>
-Johny Johny Yes Papa<br>
-Eating sugar? No Papa<br>
-Telling lies? No Papa<br>
-Open your mouth! Ha Ha Ha!
-</p>
-</div>
+<h2>Welcome Little Stars! ⭐</h2>
+<p>Let's Read and Listen to Poems 🎵</p>
 
 <div class="poem">
 <h2>⭐ Twinkle Star</h2>
@@ -53,17 +53,50 @@ Open your mouth! Ha Ha Ha!
 Twinkle, twinkle little star,<br>
 How I wonder what you are!
 </p>
+<button onclick="speak('Twinkle twinkle little star. How I wonder what you are!')">
+▶ Play Poem
+</button>
 </div>
 
 <div class="poem">
-<h2>🐰 Bunny Poem</h2>
+<h2>🐰 Little Bunny</h2>
 <p>
 Little bunny hops around,<br>
 Jumping softly on the ground.
 </p>
+<button onclick="speak('Little bunny hops around, jumping softly on the ground.')">
+▶ Play Poem
+</button>
 </div>
 
-<footer>❤️ Made for Kids ❤️</footer>
+<div class="poem">
+<h2>🐦 Little Bird</h2>
+<p>
+Little bird flies in the sky,<br>
+Singing songs as clouds go by.
+</p>
+<button onclick="speak('Little bird flies in the sky. Singing songs as clouds go by.')">
+▶ Play Poem
+</button>
+</div>
+
+<button class="stop" onclick="speechSynthesis.cancel()">
+⏹ Stop Audio
+</button>
+
+<script>
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Audio is not supported in this browser.');
+    return;
+  }
+  speechSynthesis.cancel();
+  let poem = new SpeechSynthesisUtterance(text);
+  poem.lang = 'en-US';
+  poem.rate = 0.8;
+  speechSynthesis.speak(poem);
+}
+</script>
 
 </body>
 </html>
